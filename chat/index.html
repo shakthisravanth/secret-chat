@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Chat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Entry screen: name + OTP -->
+  <section id="entry-screen" class="screen">
+    <div class="entry-card">
+      <h1>Join Chat</h1>
+      <p class="hint">Enter your name and a 4-digit room OTP to join.</p>
+
+      <form id="entry-form" novalidate>
+        <label for="name">Your name</label>
+        <input type="text" id="name" placeholder="Your name" autocomplete="off" maxlength="50" />
+
+        <label for="otp">Room OTP (4 digits)</label>
+        <div class="otp-row">
+          <input type="text" id="otp" placeholder="e.g. 1234" autocomplete="off" inputmode="numeric" maxlength="4" />
+          <button type="button" id="generate-otp" class="btn secondary">Generate OTP</button>
+        </div>
+        <span id="otp-error" class="error" aria-live="polite"></span>
+
+        <button type="submit" id="join-btn" class="btn primary">Join Chat</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Chat screen (hidden until joined) -->
+  <section id="chat-screen" class="screen hidden">
+    <header class="chat-header">
+      <div class="header-info">
+        <span id="room-otp-display" class="room-otp">Room: ----</span>
+        <span id="user-name-display" class="user-name"></span>
+      </div>
+      <button type="button" id="logout-btn" class="btn logout">Logout</button>
+    </header>
+
+    <div id="messages-container">
+      <ul id="messages"></ul>
+    </div>
+
+    <form id="chat-form" class="chat-form">
+      <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off" />
+      <button type="submit" id="send-btn" class="btn send">Send</button>
+    </form>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
